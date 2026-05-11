@@ -102,7 +102,7 @@ psr-config/
 ## Quick Start
 
 ```bash
-composer require camoo/psr-config
+composer require camoo/config-interop
 ```
 
 ### Array-backed config
