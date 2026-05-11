@@ -37,14 +37,14 @@ final class EnvConfig implements ConfigInterface
     public function __construct(
         private readonly string $envPrefix = '',
         private readonly string $prefix = '',
-    ) {}
+    ) {
+    }
 
-    /**
-     * {@inheritDoc}
-     */
+    /** {@inheritDoc} */
     public function has(string $key): bool
     {
         $value = $this->readEnv($key);
+
         return $value !== null;
     }
 
@@ -59,6 +59,7 @@ final class EnvConfig implements ConfigInterface
         if ($value === null) {
             return $default;
         }
+
         return $value;
     }
 
@@ -80,14 +81,14 @@ final class EnvConfig implements ConfigInterface
         $filterPrefix = strtoupper($this->envPrefix);
 
         foreach ($env as $envKey => $value) {
-            if ($filterPrefix !== '' && !str_starts_with((string) $envKey, $filterPrefix)) {
+            if ($filterPrefix !== '' && !str_starts_with((string)$envKey, $filterPrefix)) {
                 continue;
             }
 
             // Strip the global env prefix and convert back to dot-notation.
             $stripped = $filterPrefix !== ''
-                ? substr((string) $envKey, strlen($filterPrefix))
-                : (string) $envKey;
+                ? substr((string)$envKey, strlen($filterPrefix))
+                : (string)$envKey;
 
             $configKey = strtolower(str_replace('_', '.', $stripped));
 
@@ -106,9 +107,7 @@ final class EnvConfig implements ConfigInterface
         return $result;
     }
 
-    /**
-     * {@inheritDoc}
-     */
+    /** {@inheritDoc} */
     public function withPrefix(string $prefix): static
     {
         if ($prefix === '') {
@@ -135,10 +134,9 @@ final class EnvConfig implements ConfigInterface
     private function readEnv(string $key): ?string
     {
         $fullKey = $this->prefix !== '' ? $this->prefix . '.' . $key : $key;
-        $envKey  = strtoupper($this->envPrefix . str_replace('.', '_', $fullKey));
-        $value   = getenv($envKey);
+        $envKey = strtoupper($this->envPrefix . str_replace('.', '_', $fullKey));
+        $value = getenv($envKey);
 
         return $value === false ? null : $value;
     }
 }
-

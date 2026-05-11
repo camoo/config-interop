@@ -43,6 +43,7 @@ namespace ConfigInterop;
 
 interface ConfigInterface
 {
+    /** Implementations MUST return true even when the stored value is null. */
     public function has(string $key): bool;
     public function get(string $key, mixed $default = null): mixed;
 

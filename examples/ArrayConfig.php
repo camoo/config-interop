@@ -22,9 +22,7 @@ use ConfigInterop\ConfigInterface;
  */
 final class ArrayConfig implements ConfigInterface
 {
-    /**
-     * @var array<string, mixed> Internally stored flat key-value map.
-     */
+    /** @var array<string, mixed> Internally stored flat key-value map. */
     private readonly array $data;
 
     /**
@@ -38,24 +36,22 @@ final class ArrayConfig implements ConfigInterface
         $this->data = self::flatten($data);
     }
 
-    /**
-     * {@inheritDoc}
-     */
+    /** {@inheritDoc} */
     public function has(string $key): bool
     {
         $fullKey = $this->resolveKey($key);
+
         return array_key_exists($fullKey, $this->data) && $this->data[$fullKey] !== null;
     }
 
-    /**
-     * {@inheritDoc}
-     */
+    /** {@inheritDoc} */
     public function get(string $key, mixed $default = null): mixed
     {
         $fullKey = $this->resolveKey($key);
         if (!array_key_exists($fullKey, $this->data)) {
             return $default;
         }
+
         return $this->data[$fullKey];
     }
 
@@ -86,9 +82,7 @@ final class ArrayConfig implements ConfigInterface
         return $result;
     }
 
-    /**
-     * {@inheritDoc}
-     */
+    /** {@inheritDoc} */
     public function withPrefix(string $prefix): static
     {
         if ($prefix === '') {
@@ -108,9 +102,7 @@ final class ArrayConfig implements ConfigInterface
     // Internal helpers
     // -------------------------------------------------------------------------
 
-    /**
-     * Prepends the active prefix to a key when one is set.
-     */
+    /** Prepends the active prefix to a key when one is set. */
     private function resolveKey(string $key): string
     {
         return $this->prefix !== '' ? $this->prefix . '.' . $key : $key;
@@ -119,8 +111,8 @@ final class ArrayConfig implements ConfigInterface
     /**
      * Recursively flattens a nested array into dot-notation keys.
      *
-     * @param  array<string, mixed> $array
-     * @param  string               $parentKey
+     * @param array<string, mixed> $array
+     *
      * @return array<string, mixed>
      */
     private static function flatten(array $array, string $parentKey = ''): array
@@ -128,7 +120,7 @@ final class ArrayConfig implements ConfigInterface
         $result = [];
 
         foreach ($array as $key => $value) {
-            $fullKey = $parentKey !== '' ? $parentKey . '.' . $key : (string) $key;
+            $fullKey = $parentKey !== '' ? $parentKey . '.' . $key : (string)$key;
 
             if (is_array($value) && $value !== []) {
                 $result = array_merge($result, self::flatten($value, $fullKey));
@@ -140,4 +132,3 @@ final class ArrayConfig implements ConfigInterface
         return $result;
     }
 }
-

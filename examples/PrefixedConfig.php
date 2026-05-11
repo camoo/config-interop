@@ -47,17 +47,13 @@ final class PrefixedConfig implements ConfigInterface
         }
     }
 
-    /**
-     * {@inheritDoc}
-     */
+    /** {@inheritDoc} */
     public function has(string $key): bool
     {
         return $this->inner->has($this->resolveKey($key));
     }
 
-    /**
-     * {@inheritDoc}
-     */
+    /** {@inheritDoc} */
     public function get(string $key, mixed $default = null): mixed
     {
         return $this->inner->get($this->resolveKey($key), $default);
@@ -70,10 +66,10 @@ final class PrefixedConfig implements ConfigInterface
      */
     public function all(): array
     {
-        $all    = $this->inner->all();
+        $all = $this->inner->all();
         $result = [];
         $search = $this->prefix . '.';
-        $len    = strlen($search);
+        $len = strlen($search);
 
         foreach ($all as $key => $value) {
             if (str_starts_with($key, $search)) {
@@ -102,12 +98,9 @@ final class PrefixedConfig implements ConfigInterface
     // Internal helpers
     // -------------------------------------------------------------------------
 
-    /**
-     * Prepends the active prefix to a relative key.
-     */
+    /** Prepends the active prefix to a relative key. */
     private function resolveKey(string $key): string
     {
         return $this->prefix . '.' . $key;
     }
 }
-

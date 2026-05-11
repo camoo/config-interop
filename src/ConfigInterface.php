@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace ConfigInterop;
 
-use InvalidArgumentException;
-
 /**
  * Describes a read-only, immutable configuration container.
  *
@@ -66,10 +64,9 @@ interface ConfigInterface
      *
      * @param string $prefix The prefix to scope all key lookups under.
      *
-     * @return static A new scoped view; the concrete type is preserved.
+     * @throws InvalidPrefixExceptionInterface If the prefix is malformed.
      *
-     * @throws InvalidArgumentException If the prefix is malformed.
+     * @return static A new scoped view; the concrete type is preserved.
      */
     public function withPrefix(string $prefix): static;
 }
-

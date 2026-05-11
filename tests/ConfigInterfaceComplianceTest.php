@@ -4,15 +4,14 @@ declare(strict_types=1);
 
 namespace ConfigInterop\Tests;
 
-use PHPUnit\Framework\Attributes\CoversClass;
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\Attributes\Test;
-use PHPUnit\Framework\TestCase;
 use ConfigInterop\Example\ArrayConfig;
 use ConfigInterop\Example\CachedConfigDecorator;
 use ConfigInterop\Example\EnvConfig;
 use ConfigInterop\Example\LazyConfigProvider;
 use ConfigInterop\Example\PrefixedConfig;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\TestCase;
 
 /**
  * Compliance test suite for ConfigInterface implementations.
@@ -27,42 +26,11 @@ use ConfigInterop\Example\PrefixedConfig;
 final class ConfigInterfaceComplianceTest extends TestCase
 {
     // =========================================================================
-    // Fixtures
-    // =========================================================================
-
-    /**
-     * Shared flat dataset used by all tests.
-     *
-     * @return array<string, mixed>
-     */
-    private function dataset(): array
-    {
-        return [
-            'app.name'           => 'MyApp',
-            'app.version'        => '1.0.0',
-            'app.debug'          => true,
-            'database.host'      => 'localhost',
-            'database.port'      => 5432,
-            'database.name'      => 'mydb',
-            'database.password'  => null,   // intentionally null
-            'cache.ttl'          => 3600,
-        ];
-    }
-
-    /**
-     * Returns a fresh ArrayConfig for the shared dataset.
-     */
-    private function makeConfig(): ArrayConfig
-    {
-        return new ArrayConfig($this->dataset());
-    }
-
-    // =========================================================================
     // has() contract
     // =========================================================================
 
     #[Test]
-    public function has_returns_true_for_existing_non_null_key(): void
+    public function hasReturnsTrueForExistingNonNullKey(): void
     {
         $config = $this->makeConfig();
         self::assertTrue($config->has('app.name'));
@@ -71,7 +39,7 @@ final class ConfigInterfaceComplianceTest extends TestCase
     }
 
     #[Test]
-    public function has_returns_false_for_missing_key(): void
+    public function hasReturnsFalseForMissingKey(): void
     {
         $config = $this->makeConfig();
         self::assertFalse($config->has('nonexistent'));
@@ -79,7 +47,7 @@ final class ConfigInterfaceComplianceTest extends TestCase
     }
 
     #[Test]
-    public function has_returns_false_when_value_is_null(): void
+    public function hasReturnsFalseWhenValueIsNull(): void
     {
         // 'database.password' is explicitly null in the dataset.
         $config = $this->makeConfig();
@@ -91,7 +59,7 @@ final class ConfigInterfaceComplianceTest extends TestCase
     // =========================================================================
 
     #[Test]
-    public function get_returns_stored_value_for_existing_key(): void
+    public function getReturnsStoredValueForExistingKey(): void
     {
         $config = $this->makeConfig();
         self::assertSame('MyApp', $config->get('app.name'));
@@ -100,14 +68,14 @@ final class ConfigInterfaceComplianceTest extends TestCase
     }
 
     #[Test]
-    public function get_returns_null_default_for_missing_key(): void
+    public function getReturnsNullDefaultForMissingKey(): void
     {
         $config = $this->makeConfig();
         self::assertNull($config->get('missing'));
     }
 
     #[Test]
-    public function get_returns_provided_default_for_missing_key(): void
+    public function getReturnsProvidedDefaultForMissingKey(): void
     {
         $config = $this->makeConfig();
         self::assertSame('fallback', $config->get('missing', 'fallback'));
@@ -115,7 +83,7 @@ final class ConfigInterfaceComplianceTest extends TestCase
     }
 
     #[Test]
-    public function get_returns_null_when_value_is_explicitly_null(): void
+    public function getReturnsNullWhenValueIsExplicitlyNull(): void
     {
         $config = $this->makeConfig();
         // The key exists but its value is null; default must NOT be returned.
@@ -123,7 +91,7 @@ final class ConfigInterfaceComplianceTest extends TestCase
     }
 
     #[Test]
-    public function get_does_not_throw_for_missing_key(): void
+    public function getDoesNotThrowForMissingKey(): void
     {
         $config = $this->makeConfig();
         $this->expectNotToPerformAssertions();
@@ -135,10 +103,10 @@ final class ConfigInterfaceComplianceTest extends TestCase
     // =========================================================================
 
     #[Test]
-    public function all_returns_complete_configuration_tree(): void
+    public function allReturnsCompleteConfigurationTree(): void
     {
         $config = $this->makeConfig();
-        $all    = $config->all();
+        $all = $config->all();
 
         self::assertIsArray($all);
         self::assertArrayHasKey('app.name', $all);
@@ -148,10 +116,10 @@ final class ConfigInterfaceComplianceTest extends TestCase
     }
 
     #[Test]
-    public function all_includes_null_values(): void
+    public function allIncludesNullValues(): void
     {
         $config = $this->makeConfig();
-        $all    = $config->all();
+        $all = $config->all();
 
         self::assertArrayHasKey('database.password', $all);
         self::assertNull($all['database.password']);
@@ -162,7 +130,7 @@ final class ConfigInterfaceComplianceTest extends TestCase
     // =========================================================================
 
     #[Test]
-    public function with_prefix_does_not_modify_original(): void
+    public function withPrefixDoesNotModifyOriginal(): void
     {
         $config = $this->makeConfig();
         $scoped = $config->withPrefix('database');
@@ -176,7 +144,7 @@ final class ConfigInterfaceComplianceTest extends TestCase
     }
 
     #[Test]
-    public function with_prefix_scopes_has_correctly(): void
+    public function withPrefixScopesHasCorrectly(): void
     {
         $scoped = $this->makeConfig()->withPrefix('database');
 
@@ -187,7 +155,7 @@ final class ConfigInterfaceComplianceTest extends TestCase
     }
 
     #[Test]
-    public function with_prefix_scopes_get_correctly(): void
+    public function withPrefixScopesGetCorrectly(): void
     {
         $scoped = $this->makeConfig()->withPrefix('database');
 
@@ -197,10 +165,10 @@ final class ConfigInterfaceComplianceTest extends TestCase
     }
 
     #[Test]
-    public function with_prefix_scopes_all_correctly(): void
+    public function withPrefixScopesAllCorrectly(): void
     {
         $scoped = $this->makeConfig()->withPrefix('database');
-        $all    = $scoped->all();
+        $all = $scoped->all();
 
         self::assertArrayHasKey('host', $all);
         self::assertArrayHasKey('port', $all);
@@ -210,7 +178,7 @@ final class ConfigInterfaceComplianceTest extends TestCase
     }
 
     #[Test]
-    public function with_prefix_can_be_chained(): void
+    public function withPrefixCanBeChained(): void
     {
         $config = new ArrayConfig([
             'services.db.primary.host' => 'db1.example.com',
@@ -227,10 +195,10 @@ final class ConfigInterfaceComplianceTest extends TestCase
     }
 
     #[Test]
-    public function with_prefix_empty_string_returns_equivalent_object(): void
+    public function withPrefixEmptyStringReturnsEquivalentObject(): void
     {
         $config = $this->makeConfig();
-        $same   = $config->withPrefix('');
+        $same = $config->withPrefix('');
 
         self::assertSame($config->all(), $same->all());
     }
@@ -240,14 +208,14 @@ final class ConfigInterfaceComplianceTest extends TestCase
     // =========================================================================
 
     #[Test]
-    public function array_config_accepts_nested_arrays(): void
+    public function arrayConfigAcceptsNestedArrays(): void
     {
         $config = new ArrayConfig([
             'database' => [
                 'host' => 'localhost',
                 'port' => 5432,
                 'credentials' => [
-                    'user'     => 'admin',
+                    'user' => 'admin',
                     'password' => 'secret',
                 ],
             ],
@@ -264,10 +232,10 @@ final class ConfigInterfaceComplianceTest extends TestCase
     // =========================================================================
 
     #[Test]
-    public function cached_decorator_delegates_correctly(): void
+    public function cachedDecoratorDelegatesCorrectly(): void
     {
-        $inner   = $this->makeConfig();
-        $cached  = new CachedConfigDecorator($inner);
+        $inner = $this->makeConfig();
+        $cached = new CachedConfigDecorator($inner);
 
         self::assertTrue($cached->has('app.name'));
         self::assertSame('MyApp', $cached->get('app.name'));
@@ -276,14 +244,14 @@ final class ConfigInterfaceComplianceTest extends TestCase
     }
 
     #[Test]
-    public function cached_decorator_memoises_get_calls(): void
+    public function cachedDecoratorMemoisesGetCalls(): void
     {
         // Wrap a spy-able inner config using a fresh ArrayConfig.
-        $inner  = $this->makeConfig();
+        $inner = $this->makeConfig();
         $cached = new CachedConfigDecorator($inner);
 
         // Call twice — both calls must return the same value.
-        $first  = $cached->get('app.name');
+        $first = $cached->get('app.name');
         $second = $cached->get('app.name');
 
         self::assertSame($first, $second);
@@ -291,7 +259,7 @@ final class ConfigInterfaceComplianceTest extends TestCase
     }
 
     #[Test]
-    public function cached_decorator_with_prefix_returns_new_instance(): void
+    public function cachedDecoratorWithPrefixReturnsNewInstance(): void
     {
         $cached = new CachedConfigDecorator($this->makeConfig());
         $scoped = $cached->withPrefix('database');
@@ -305,14 +273,14 @@ final class ConfigInterfaceComplianceTest extends TestCase
     // =========================================================================
 
     #[Test]
-    public function prefixed_config_throws_for_empty_prefix(): void
+    public function prefixedConfigThrowsForEmptyPrefix(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         new PrefixedConfig($this->makeConfig(), '');
     }
 
     #[Test]
-    public function prefixed_config_delegates_correctly(): void
+    public function prefixedConfigDelegatesCorrectly(): void
     {
         $scoped = new PrefixedConfig($this->makeConfig(), 'app');
 
@@ -323,7 +291,7 @@ final class ConfigInterfaceComplianceTest extends TestCase
     }
 
     #[Test]
-    public function prefixed_config_all_strips_prefix(): void
+    public function prefixedConfigAllStripsPrefix(): void
     {
         $all = (new PrefixedConfig($this->makeConfig(), 'app'))->all();
 
@@ -337,11 +305,12 @@ final class ConfigInterfaceComplianceTest extends TestCase
     // =========================================================================
 
     #[Test]
-    public function lazy_provider_defers_instantiation(): void
+    public function lazyProviderDefersInstantiation(): void
     {
-        $called  = 0;
+        $called = 0;
         $factory = static function () use (&$called): ArrayConfig {
             $called++;
+
             return new ArrayConfig(['key' => 'value']);
         };
 
@@ -356,7 +325,7 @@ final class ConfigInterfaceComplianceTest extends TestCase
     }
 
     #[Test]
-    public function lazy_provider_returns_correct_config(): void
+    public function lazyProviderReturnsCorrectConfig(): void
     {
         $provider = new LazyConfigProvider(
             static fn (): ArrayConfig => new ArrayConfig(['greeting' => 'hello'])
@@ -373,7 +342,7 @@ final class ConfigInterfaceComplianceTest extends TestCase
     // =========================================================================
 
     #[Test]
-    public function env_config_reads_from_environment(): void
+    public function envConfigReadsFromEnvironment(): void
     {
         putenv('MYAPP_DATABASE_HOST=db.example.com');
 
@@ -385,7 +354,7 @@ final class ConfigInterfaceComplianceTest extends TestCase
     }
 
     #[Test]
-    public function env_config_returns_default_for_missing_key(): void
+    public function envConfigReturnsDefaultForMissingKey(): void
     {
         $config = new EnvConfig('MYAPP_');
         self::assertSame('fallback', $config->get('does.not.exist', 'fallback'));
@@ -393,7 +362,7 @@ final class ConfigInterfaceComplianceTest extends TestCase
     }
 
     #[Test]
-    public function env_config_with_prefix_scopes_correctly(): void
+    public function envConfigWithPrefixScopesCorrectly(): void
     {
         putenv('APP_CACHE_TTL=300');
 
@@ -405,5 +374,32 @@ final class ConfigInterfaceComplianceTest extends TestCase
 
         putenv('APP_CACHE_TTL');
     }
-}
+    // =========================================================================
+    // Fixtures
+    // =========================================================================
 
+    /**
+     * Shared flat dataset used by all tests.
+     *
+     * @return array<string, mixed>
+     */
+    private function dataset(): array
+    {
+        return [
+            'app.name' => 'MyApp',
+            'app.version' => '1.0.0',
+            'app.debug' => true,
+            'database.host' => 'localhost',
+            'database.port' => 5432,
+            'database.name' => 'mydb',
+            'database.password' => null,   // intentionally null
+            'cache.ttl' => 3600,
+        ];
+    }
+
+    /** Returns a fresh ArrayConfig for the shared dataset. */
+    private function makeConfig(): ArrayConfig
+    {
+        return new ArrayConfig($this->dataset());
+    }
+}

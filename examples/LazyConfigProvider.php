@@ -33,17 +33,14 @@ use ConfigInterop\ConfigProviderInterface;
  */
 final class LazyConfigProvider implements ConfigProviderInterface
 {
-    /**
-     * @var ConfigInterface|null Memoised instance after first resolution.
-     */
+    /** @var ConfigInterface|null Memoised instance after first resolution. */
     private ?ConfigInterface $resolved = null;
 
-    /**
-     * @param \Closure(): ConfigInterface $factory Factory that produces the config instance.
-     */
+    /** @param \Closure(): ConfigInterface $factory Factory that produces the config instance. */
     public function __construct(
         private readonly \Closure $factory,
-    ) {}
+    ) {
+    }
 
     /**
      * Returns the ConfigInterface instance, constructing it on first call.
@@ -59,4 +56,3 @@ final class LazyConfigProvider implements ConfigProviderInterface
         return $this->resolved;
     }
 }
-
