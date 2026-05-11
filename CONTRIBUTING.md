@@ -28,7 +28,7 @@ Contributions that are **out of scope**:
 ## Getting Started
 
 ```bash
-git clone https://github.com/config-interop.git
+git clone https://github.com/camoo/config-interop.git
 cd config
 composer install
 composer check        # runs PHPUnit + PHPStan
