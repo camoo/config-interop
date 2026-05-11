@@ -10,7 +10,7 @@ Please read this document carefully before opening an issue or pull request.
 This repository is a **specification + reference scaffold**, not a general-purpose library.
 Contributions must stay within the following scope:
 
-- Improving the PSR draft document (`docs/PSR-X-config.md`)
+- Improving the PSR draft document (`docs/config-interop-draft.md`)
 - Fixing bugs or specification violations in the reference examples (`examples/`)
 - Improving test coverage for existing behavioural contracts (`tests/`)
 - Clarifying PHPDoc on `src/` interfaces
@@ -82,7 +82,7 @@ Before submitting a PR, confirm:
 - [ ] All PHP files pass `php -l`
 - [ ] PHPDoc is present on all new or modified public members
 - [ ] The PR title follows the Conventional Commits format
-- [ ] If the PR changes `src/` interfaces, `docs/PSR-X-config.md` is updated accordingly
+- [ ] If the PR changes `src/` interfaces, `docs/config-interop-draft.md` is updated accordingly
 - [ ] No runtime dependencies have been added to `composer.json`
 
 ---
@@ -91,7 +91,7 @@ Before submitting a PR, confirm:
 
 When reporting a specification ambiguity or bug, please:
 
-1. Reference the specific section of `docs/PSR-X-config.md` (or method in `src/`)
+1. Reference the specific section of `docs/config-interop-draft.md` (or method in `src/`)
 2. Provide a minimal reproducible example
 3. Describe the expected vs. actual behaviour
 4. Label the issue appropriately (`spec`, `bug`, `question`, `enhancement`)
