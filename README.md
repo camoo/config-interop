@@ -43,6 +43,7 @@ namespace ConfigInterop;
 
 interface ConfigInterface
 {
+    /** Implementations MUST return false when the stored value is null. */
     public function has(string $key): bool;
     public function get(string $key, mixed $default = null): mixed;
 
@@ -102,7 +103,7 @@ psr-config/
 ## Quick Start
 
 ```bash
-composer require camoo/psr-config
+composer require camoo/config-interop
 ```
 
 ### Array-backed config

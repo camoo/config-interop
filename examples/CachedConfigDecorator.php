@@ -25,65 +25,52 @@ use ConfigInterop\ConfigInterface;
  */
 final class CachedConfigDecorator implements ConfigInterface
 {
-    /**
-     * @var array<string, mixed> Per-key memoisation cache.
-     */
+    /** @var array<string, mixed> Per-key memoisation cache. */
     private array $cache = [];
 
-    /**
-     * @var bool Whether all() has already been computed and cached.
-     */
+    /** @var bool Whether all() has already been computed and cached. */
     private bool $allCached = false;
 
-    /**
-     * @var array<string, mixed> Cached result of all().
-     */
+    /** @var array<string, mixed> Cached result of all(). */
     private array $allCache = [];
 
-    /**
-     * Sentinel value used to differentiate "key not present" from null values.
-     */
+    /** Sentinel value used to differentiate "key not present" from null values. */
     private readonly object $miss;
 
-    /**
-     * @param ConfigInterface $inner The wrapped configuration source.
-     */
+    /** @param ConfigInterface $inner The wrapped configuration source. */
     public function __construct(
         private readonly ConfigInterface $inner,
     ) {
         $this->miss = new \stdClass();
     }
 
-    /**
-     * {@inheritDoc}
-     */
+    /** {@inheritDoc} */
     public function has(string $key): bool
     {
         $value = $this->getCached($key);
+
         return $value !== $this->miss && $value !== null;
     }
 
-    /**
-     * {@inheritDoc}
-     */
+    /** {@inheritDoc} */
     public function get(string $key, mixed $default = null): mixed
     {
         $value = $this->getCached($key);
         if ($value === $this->miss) {
             return $default;
         }
+
         return $value;
     }
 
-    /**
-     * {@inheritDoc}
-     */
+    /** {@inheritDoc} */
     public function all(): array
     {
         if (!$this->allCached) {
-            $this->allCache  = $this->inner->all();
+            $this->allCache = $this->inner->all();
             $this->allCached = true;
         }
+
         return $this->allCache;
     }
 
@@ -121,4 +108,3 @@ final class CachedConfigDecorator implements ConfigInterface
         return $this->cache[$key];
     }
 }
-

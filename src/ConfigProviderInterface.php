@@ -19,9 +19,6 @@ interface ConfigProviderInterface
 {
     /**
      * Returns a ConfigInterface instance.
-     *
-     * @return ConfigInterface
      */
     public function getConfig(): ConfigInterface;
 }
-
