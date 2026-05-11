@@ -29,7 +29,7 @@ Contributions that are **out of scope**:
 
 ```bash
 git clone https://github.com/camoo/config-interop.git
-cd config
+cd config-interop
 composer install
 composer check        # runs PHPUnit + PHPStan
 ```
