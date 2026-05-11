@@ -1,0 +1,7 @@
+.phpunit.cache
+/phpunit.xml
+/vendor
+.idea
+.php-cs-fixer.cache
+.phpunit.result.cache
+AGENTS.md
